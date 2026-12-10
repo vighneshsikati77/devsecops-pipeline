@@ -20,4 +20,6 @@ on:
     docker-build: 
       needs: test
       -run: docker build -t demo-app:${{github.sha}} app/
-      
+
+
+
