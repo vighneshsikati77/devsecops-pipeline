@@ -3,23 +3,22 @@ name: CI
 on:
   push:
     branches: [main]
-  pull request:
+  pull_request:
 
-  jobs:
-    test:
-      runs-on: ubuntu-latest
-      steps:
-        - uses: actions/checkout@v4
-        - uses: actions/setup-python@v5
-          with:
-            python-version: "3.12"
-        - run: run pip install -r app/requirements.txt
-        - run: cd app && pytest
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install -r app/requirements.txt
+      - run: cd app && pytest
 
-
-    docker-build: 
-      needs: test
-      -run: docker build -t demo-app:${{github.sha}} app/
-
-
-
+  docker-build:
+    needs: test
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: docker build -t demo-app:${{ github.sha }} app/
